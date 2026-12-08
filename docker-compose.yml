@@ -1,0 +1,11 @@
+
+services:
+  web:
+    build: .
+    container_name: fastapi-blog
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./blog.db:/app/blog.db
+      - ./media:/app/media
+    restart: unless-stopped
